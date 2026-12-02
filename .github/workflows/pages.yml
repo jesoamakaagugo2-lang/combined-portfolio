@@ -25,7 +25,10 @@ jobs:
       - name: Prepare static site
         run: |
           mkdir public
-          cp index.html style.css mark.svg portrait.webp .nojekyll *.pdf public/
+          cp index.html style.css mark.svg portrait.webp .nojekyll Jesoamaka_Customer_Success_Resume.pdf Jesoamaka_Technical_Support_Resume.pdf Jesoamaka_Implementation_Resume.pdf public/
+          for resume in Customer_Success Technical_Support Implementation; do
+            test -s "public/Jesoamaka_${resume}_Resume.pdf"
+          done
           cp -R projects public/projects
           for demo in customerops api-lab support-automation; do
             test -s "public/projects/$demo/index.html"
