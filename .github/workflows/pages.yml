@@ -26,6 +26,10 @@ jobs:
         run: |
           mkdir public
           cp index.html style.css mark.svg portrait.webp .nojekyll *.pdf public/
+          cp -R projects public/projects
+          for demo in customerops api-lab support-automation; do
+            test -s "public/projects/$demo/index.html"
+          done
       - uses: actions/upload-pages-artifact@v4
         with:
           path: public
