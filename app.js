@@ -1,0 +1,3 @@
+document.querySelectorAll('details').forEach(detail=>{detail.addEventListener('toggle',()=>{if(detail.open) detail.classList.add('has-opened');});});
+const navLinks=[...document.querySelectorAll('.header nav a')];
+if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){navLinks.forEach(link=>{const active=link.hash==='#'+entry.target.id;if(active)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');});}});},{rootMargin:'-10% 0px -65% 0px'});navLinks.forEach(link=>{const section=document.querySelector(link.hash);if(section)observer.observe(section);});}
